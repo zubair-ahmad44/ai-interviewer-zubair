@@ -17,24 +17,6 @@ st.set_page_config(
     layout="centered",
 )
 
-
-view = st.query_params.get("view")
-if view == "login":
-    render_login()
-    st.stop()
-if view == "signup":
-    render_signup()
-    st.stop()
-if view != "interview":
-    render_landing()
-    st.stop()
-if (
-    st.query_params.get("demo") != "1"
-    and not st.session_state.get("authenticated_email")
-):
-    render_login()
-    st.stop()
-
 PRIYA_AVATAR = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
 <defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
 <stop stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs>
@@ -202,10 +184,13 @@ def apply_dashboard_styles():
 def clear_session():
     # Return every saved value to a fresh Screen 1 state.
     account_email = st.session_state.get("authenticated_email")
+    demo_mode = st.session_state.get("demo_mode", False)
     for key in list(st.session_state.keys()):
         del st.session_state[key]
     if account_email:
         st.session_state.authenticated_email = account_email
+    if demo_mode:
+        st.session_state.demo_mode = True
     st.session_state.step = "name"
     st.session_state.chat = [
         {
@@ -254,9 +239,8 @@ def show_topbar():
                 if st.button("Log out", use_container_width=True, key="topbar_logout"):
                     clear_session()
                     st.session_state.pop("authenticated_email", None)
-                    st.query_params.clear()
-                    st.query_params["view"] = "login"
-                    st.rerun()
+                    st.session_state.demo_mode = False
+                    st.switch_page(LOGIN_PAGE)
 
 
 def show_hero():
@@ -630,23 +614,81 @@ def show_scorecard_screen():
         st.rerun()
 
 
-initialise_session()
-apply_dashboard_styles()
-show_topbar()
+def render_home_page():
+    render_landing()
 
-if st.session_state.step == "name":
-    show_name_screen()
-elif st.session_state.step == "role":
-    show_role_screen()
-elif st.session_state.step == "resume":
-    show_resume_screen()
-elif st.session_state.step == "choose":
-    show_choose_screen()
-elif st.session_state.step == "video":
-    show_video_screen()
-elif st.session_state.step == "text":
-    show_text_screen()
-elif st.session_state.step == "scoring":
-    show_scoring_screen()
-elif st.session_state.step == "scorecard":
-    show_scorecard_screen()
+
+def render_login_page():
+    render_login(HOME_PAGE, SIGNUP_PAGE, INTERVIEW_PAGE)
+
+
+def render_signup_page():
+    render_signup(HOME_PAGE, LOGIN_PAGE, INTERVIEW_PAGE)
+
+
+def render_interview_page():
+    if st.query_params.get("demo") == "1":
+        st.session_state.demo_mode = True
+    if (
+        not st.session_state.get("authenticated_email")
+        and not st.session_state.get("demo_mode")
+    ):
+        st.switch_page(LOGIN_PAGE)
+
+    initialise_session()
+    apply_dashboard_styles()
+    show_topbar()
+
+    if st.session_state.step == "name":
+        show_name_screen()
+    elif st.session_state.step == "role":
+        show_role_screen()
+    elif st.session_state.step == "resume":
+        show_resume_screen()
+    elif st.session_state.step == "choose":
+        show_choose_screen()
+    elif st.session_state.step == "video":
+        show_video_screen()
+    elif st.session_state.step == "text":
+        show_text_screen()
+    elif st.session_state.step == "scoring":
+        show_scoring_screen()
+    elif st.session_state.step == "scorecard":
+        show_scorecard_screen()
+
+
+HOME_PAGE = st.Page(
+    render_home_page,
+    title="Home",
+    icon=":material/home:",
+    url_path="home",
+    default=True,
+    help="Explore the AI interview practice app and start a personalized interview.",
+)
+LOGIN_PAGE = st.Page(
+    render_login_page,
+    title="Log in",
+    icon=":material/login:",
+    url_path="login",
+    help="Sign in to your account to continue a personalized interview practice session.",
+)
+SIGNUP_PAGE = st.Page(
+    render_signup_page,
+    title="Sign up",
+    icon=":material/person_add:",
+    url_path="signup",
+    help="Create an account to start practicing with personalized interview questions.",
+)
+INTERVIEW_PAGE = st.Page(
+    render_interview_page,
+    title="Interview",
+    icon=":material/question_answer:",
+    url_path="interview",
+    help="Upload a resume, choose interview mode, practice, and review your scorecard.",
+)
+
+current_page = st.navigation(
+    [HOME_PAGE, LOGIN_PAGE, SIGNUP_PAGE, INTERVIEW_PAGE],
+    position="top",
+)
+current_page.run()

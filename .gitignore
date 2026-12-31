@@ -3,6 +3,10 @@
 .streamlit/secrets.toml
 users.db
 
+.streamlit/secrets.toml
+.env
+.env.*
+
 # Python junk
 __pycache__/
 *.pyc

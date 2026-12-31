@@ -16,16 +16,16 @@ LANDING_HTML = r"""
   <title>AI Interviewer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --blue:#2563eb; --blue-dark:#1d4ed8; --navy:#0f172a;
-      --blue-50:#eff6ff; --slate:#64748b; --line:#e2e8f0;
-      --soft:#f8fafc; --white:#fff;
+      --blue:#5148d9; --blue-dark:#4338ca; --navy:#111827;
+      --blue-50:#eef2ff; --slate:#5b6478; --line:#e5e7ef;
+      --soft:#f7f8fc; --white:#fff;
     }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
-    body { margin:0; font-family:"Manrope",Arial,sans-serif; color:var(--navy); background:var(--white); -webkit-font-smoothing:antialiased; }
+    body { margin:0; font-family:"DM Sans",Arial,sans-serif; color:var(--navy); background:var(--white); -webkit-font-smoothing:antialiased; }
     a { color:inherit; text-decoration:none; }
     button { font:inherit; }
     .container { width:min(1180px, calc(100% - 48px)); margin-inline:auto; }
@@ -200,9 +200,70 @@ LANDING_HTML = r"""
     .footer-brand p { margin:8px 0 0; color:var(--slate); font-size:12px; }
     .footer-links { display:flex; gap:28px; color:#475569; font-size:13px; font-weight:700; }
     .footer-bottom { height:62px; border-top:1px solid var(--line); display:flex; align-items:center; color:#94a3b8; font-size:11px; }
+    h1,.section-head h2,.score-copy h2,.cta-box h2 { font-family:"Sora","DM Sans",Arial,sans-serif; }
+    .nav { border-color:rgba(226,232,240,.7); background:rgba(255,255,255,.84); }
+    .brand-mark { background:linear-gradient(145deg,#655cf6,#4338ca 65%,#0f9f9a); box-shadow:0 10px 24px rgba(79,70,229,.24); }
+    .hero { position:relative; isolation:isolate; background:radial-gradient(ellipse at 78% 24%,rgba(99,102,241,.15),transparent 36%),radial-gradient(ellipse at 8% 82%,rgba(20,184,166,.08),transparent 34%),linear-gradient(180deg,#fff 0%,#fafaff 68%,#f5f8ff 100%); }
+    .hero-inner { min-height:670px; }
+    .badge { border-color:#dcdcff; background:rgba(255,255,255,.78); color:#5148d9; box-shadow:0 8px 24px rgba(79,70,229,.07); }
+    .badge-dot { background:linear-gradient(135deg,#655cf6,#0f9f9a); box-shadow:0 0 0 4px #e8e8ff; }
+    h1 { font-size:clamp(48px,5.1vw,68px); line-height:1.04; letter-spacing:-3.4px; }
+    h1 span { background:linear-gradient(105deg,#4f46e5 4%,#6857e8 52%,#0f9f9a 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .hero-copy { color:#5e667b; }
+    .btn { border-radius:12px; min-height:50px; }
+    .btn-primary { background:linear-gradient(115deg,#5148d9,#6655e8 58%,#0d7e88); box-shadow:0 12px 28px rgba(79,70,229,.24); }
+    .btn-primary:hover { background:linear-gradient(115deg,#4338ca,#5847d6 58%,#0b6b74); box-shadow:0 16px 32px rgba(79,70,229,.3); }
+    .btn-secondary { border-color:#e1e4ee; background:rgba(255,255,255,.84); }
+    .hero-actions .guide-download { color:#5148d9; }
+    .mock-shell { perspective:1500px; transform-style:preserve-3d; }
+    .mock-shell::before { width:500px; height:500px; right:-58px; bottom:-94px; background:radial-gradient(circle at 38% 36%,rgba(129,140,248,.30),rgba(94,234,212,.15) 48%,rgba(255,255,255,0) 72%); filter:blur(6px); }
+    .browser { position:relative; transform:rotateY(-7deg) rotateX(2deg) rotateZ(-.5deg); transform-style:preserve-3d; transition:transform .55s cubic-bezier(.2,.75,.25,1),box-shadow .35s ease; border-color:rgba(199,204,229,.9); border-radius:20px; box-shadow:0 34px 80px rgba(35,42,91,.19),0 8px 22px rgba(79,70,229,.08); }
+    .mock-shell:hover .browser { transform:rotateY(-1deg) rotateX(0) rotateZ(0); box-shadow:0 42px 88px rgba(35,42,91,.23),0 10px 28px rgba(79,70,229,.1); }
+    .browser-bar { background:linear-gradient(110deg,#fbfbff,#f5f7ff); }
+    .video-panel { border-radius:12px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.1); }
+    .video-panel::after { content:""; position:absolute; inset:30% 0 0; pointer-events:none; background:linear-gradient(transparent,rgba(7,12,26,.34)); }
+    .video-label { z-index:4; }
+    .timer,.video-guide-timers { color:#5148d9; background:#f0efff; border-color:#dfddff; }
+    .question-card { border-radius:12px; box-shadow:0 8px 22px rgba(24,32,72,.05); }
+    .score-float { right:-30px; bottom:-26px; z-index:4; width:184px; border-color:rgba(211,215,235,.95); border-radius:16px; box-shadow:0 18px 42px rgba(35,42,91,.18); transform:translateZ(70px); }
+    .score-float strong { color:#4338ca; font-family:"Sora","DM Sans",Arial,sans-serif; }
+    .session-insight { position:absolute; z-index:5; left:-42px; top:42px; display:flex; align-items:center; gap:11px; width:218px; padding:13px 14px; border:1px solid rgba(255,255,255,.82); border-radius:15px; background:rgba(255,255,255,.88); box-shadow:0 18px 40px rgba(35,42,91,.16); backdrop-filter:blur(14px); transform:translateZ(90px); }
+    .insight-icon { width:37px; height:37px; flex:none; display:grid; place-items:center; border-radius:11px; color:#5148d9; background:linear-gradient(145deg,#f0efff,#e7fbf8); }
+    .insight-icon svg { width:20px; height:20px; }
+    .insight-copy { display:grid; gap:3px; }
+    .insight-copy small { color:#7b8194; font-size:8px; font-weight:800; letter-spacing:.1em; }
+    .insight-copy strong { color:#20243a; font-size:11px; }
+    .insight-copy span { color:#7b8194; font-size:9px; }
+    .value-strip { border-color:#e7e8f4; background:linear-gradient(90deg,#fcfcff,#f7f8ff 50%,#f7fcfc); }
+    .value svg { color:#5148d9; }
+    .section-alt { background:linear-gradient(145deg,#f8f8ff,#f7fbff 55%,#f7fcfb); }
+    .section-head h2,.score-copy h2 { letter-spacing:-1.8px; }
+    .section-head p,.card p,.step-copy p,.guide-note p { color:#626b80; }
+    .card,.guide-note { border-color:#e6e8f1; border-radius:18px; box-shadow:0 8px 24px rgba(35,42,91,.035); }
+    .card { transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease; }
+    .card:hover { transform:translateY(-7px); border-color:#d2d2f5; box-shadow:0 20px 42px rgba(47,52,104,.1); }
+    .icon-box { border-radius:13px; color:#5148d9; background:linear-gradient(145deg,#f0efff,#e8f9f8); }
+    .step-num { border-color:#dedcff; box-shadow:0 0 0 8px #f7f8fc,0 12px 28px rgba(79,70,229,.08); }
+    .step-num strong { background:linear-gradient(145deg,#655cf6,#4338ca 65%,#0f9f9a); box-shadow:0 8px 18px rgba(79,70,229,.22); }
+    .step-visual { border-color:#e4e6f1; border-radius:17px; box-shadow:0 16px 34px rgba(35,42,91,.075); }
+    .upload-ui { border-color:#cbc8ff; background:linear-gradient(145deg,#fcfbff,#f4fbff); }
+    .pdf-icon { border-radius:12px; color:#5148d9; box-shadow:0 10px 22px rgba(79,70,229,.12); }
+    .mini-score-ring,.overall-ring { background:conic-gradient(#5d53e6 0 62%,#13a39a 62% 85%,#e8edf5 85%); }
+    .score-section { background:linear-gradient(135deg,#f7f7ff 0%,#f2f8ff 54%,#f5fbfa 100%); }
+    .dashboard-card { border-color:#e1e4f0; border-radius:20px; box-shadow:0 28px 64px rgba(35,42,91,.12); }
+    .demo-label { color:#5148d9; background:#f0efff; }
+    .tags span { color:#4338ca; background:#f0efff; }
+    .recommendation { border-color:#d9e9ee; background:linear-gradient(135deg,#f8f8ff,#f2fbfa); }
+    .comparison { border-color:#e6e8f1; border-radius:18px; }
+    .comparison.ai { border-color:#d9d7fb; background:linear-gradient(145deg,#fff,#fafaff 60%,#f3fbfa); box-shadow:0 18px 42px rgba(79,70,229,.1); }
+    .comparison.ai li::before { background:linear-gradient(135deg,#5b52e4,#0f9f9a); box-shadow:0 0 0 3px #efefff; }
+    .cta-box { border-radius:26px; background:radial-gradient(ellipse at 85% 5%,rgba(94,234,212,.28),transparent 34%),linear-gradient(120deg,#3730a3 0%,#5148d9 52%,#0f8790 100%); box-shadow:0 28px 64px rgba(61,65,161,.2); }
+    .cta-box .btn-primary { color:#4338ca; }
+    .footer-brand .brand-mark { background:linear-gradient(145deg,#655cf6,#4338ca 65%,#0f9f9a); }
+    a:focus-visible,button:focus-visible { outline:3px solid rgba(20,184,166,.75); outline-offset:3px; }
     .reveal { opacity:0; transform:translateY(14px); transition:opacity .55s ease, transform .55s ease; }
     .reveal.visible { opacity:1; transform:none; }
-    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .reveal { opacity:1; transform:none; transition:none; } .btn,.card { transition:none; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .reveal { opacity:1; transform:none; transition:none; } .btn,.card,.browser { transition:none; } .browser,.mock-shell:hover .browser { transform:none; } }
     @media (max-width:980px) {
       .container { width:min(100% - 36px, 900px); }
       .nav-inner { grid-template-columns:1fr auto; }
@@ -215,6 +276,8 @@ LANDING_HTML = r"""
       h1 { max-width:760px; font-size:58px; }
       .hero-copy { max-width:680px; }
       .mock-shell { max-width:680px; width:100%; margin:10px auto 0; }
+      .browser { transform:rotateY(-3deg) rotateX(1deg); }
+      .session-insight { left:-16px; top:24px; }
       .values { grid-template-columns:repeat(2,1fr); padding:12px 0; }
       .value:nth-child(2) { border-right:0; }
       .problem-grid,.feature-grid { grid-template-columns:repeat(2,1fr); }
@@ -232,6 +295,9 @@ LANDING_HTML = r"""
       .hero-actions { flex-direction:column; }
       .hero-actions .btn { width:100%; }
       .mock-shell { width:calc(100% - 12px); }
+      .browser,.mock-shell:hover .browser { transform:none; }
+      .session-insight { left:-4px; top:-24px; width:194px; padding:10px; }
+      .insight-icon { width:32px; height:32px; }
       .score-float { right:-12px; bottom:-40px; }
       .session { grid-template-columns:1fr 1fr; }
       .video-panel { height:180px; }
@@ -298,6 +364,7 @@ LANDING_HTML = r"""
           <div class="hero-actions">
             <button class="btn btn-primary interview-link">Create Your Account <span>→</span></button>
             <button class="btn btn-secondary demo-link">Try Demo</button>
+            <a class="btn btn-secondary guide-download" href="#">Download the interview guide</a>
           </div>
           <p class="support">5-minute AI-powered interviews. Personalized feedback. A clearer path to your dream job.</p>
         </div>
@@ -316,6 +383,12 @@ LANDING_HTML = r"""
               <div class="live"><i></i> Interview in progress</div>
               <div class="mode-toggle"><span class="active">Video</span><span>Text</span></div>
             </div>
+          </div>
+          <div class="session-insight">
+            <span class="insight-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 5.5h14v10H12l-4 3v-3H5v-10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <span class="insight-copy"><small>PERSONALIZED SESSION</small><strong>3 role-specific questions</strong><span>Resume + target role</span></span>
           </div>
           <div class="score-float"><small>Overall Score</small><strong>85/100</strong></div>
         </div>
@@ -452,6 +525,106 @@ LANDING_HTML = r"""
   <script>
     const menuButton = document.getElementById('menuButton');
     const navLinks = document.getElementById('navLinks');
+    const sectionIds = new Set(['home', 'how', 'features', 'why']);
+    const guidePdfBase64 = "{{GUIDE_PDF_BASE64}}";
+    const guidePdfBytes = Uint8Array.from(atob(guidePdfBase64), character => character.charCodeAt(0));
+    const guidePdfUrl = URL.createObjectURL(
+      new Blob([guidePdfBytes], { type: 'application/pdf' })
+    );
+
+    function downloadGuide() {
+      const downloadLink = window.top.document.createElement('a');
+      downloadLink.href = guidePdfUrl;
+      downloadLink.download = 'AI-Video-Interviewer-Guide.pdf';
+      downloadLink.hidden = true;
+      window.top.document.body.appendChild(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
+    }
+
+    document.querySelectorAll('.guide-download').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        downloadGuide();
+      });
+    });
+    if ({{AUTO_DOWNLOAD_GUIDE}}) {
+      window.setTimeout(downloadGuide, 750);
+    }
+    window.top.addEventListener('pagehide', () => URL.revokeObjectURL(guidePdfUrl), { once: true });
+
+    function scrollToSection(sectionId) {
+      const section = document.getElementById(sectionId);
+      if (!section) return;
+
+      let top = section.getBoundingClientRect().top;
+      let currentWindow = window;
+      let frameInTopWindow;
+      while (currentWindow !== window.top) {
+        const frame = currentWindow.frameElement;
+        if (!frame) return;
+        const parentWindow = currentWindow.parent;
+        let frameTop = frame.getBoundingClientRect().top + parentWindow.scrollY;
+        let ancestor = frame.parentElement;
+        while (ancestor && ancestor !== parentWindow.document.documentElement) {
+          frameTop += ancestor.scrollTop;
+          ancestor = ancestor.parentElement;
+        }
+        top += frameTop;
+        currentWindow = parentWindow;
+        if (currentWindow === window.top) frameInTopWindow = frame;
+      }
+
+      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth';
+      let scrollContainer = frameInTopWindow?.parentElement;
+      while (scrollContainer) {
+        const style = window.top.getComputedStyle(scrollContainer);
+        if (
+          scrollContainer.scrollHeight > scrollContainer.clientHeight
+          && ['auto', 'scroll'].includes(style.overflowY)
+        ) {
+          const containerTop = scrollContainer.getBoundingClientRect().top + window.top.scrollY;
+          scrollContainer.scrollTo({ top: Math.max(0, top - containerTop), behavior });
+          return;
+        }
+        scrollContainer = scrollContainer.parentElement;
+      }
+      window.top.scrollTo({ top, behavior });
+    }
+
+    function navigateToSection(sectionId, addHistory = true) {
+      if (!sectionIds.has(sectionId)) return;
+
+      const url = new URL(window.top.location.href);
+      if (url.hash !== `#${sectionId}` && addHistory) {
+        url.hash = sectionId;
+        window.top.history.pushState({ section: sectionId }, '', url.pathname + url.search + url.hash);
+      }
+      scrollToSection(sectionId);
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      const sectionId = link.getAttribute('href').slice(1);
+      if (!sectionIds.has(sectionId)) return;
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        navigateToSection(sectionId);
+      });
+    });
+
+    function restoreSectionFromUrl() {
+      const sectionId = window.top.location.hash.slice(1);
+      if (sectionIds.has(sectionId)) {
+        window.setTimeout(() => navigateToSection(sectionId, false), 50);
+      }
+    }
+
+    window.addEventListener('load', restoreSectionFromUrl);
+    window.top.addEventListener('popstate', restoreSectionFromUrl);
+    window.top.addEventListener('hashchange', restoreSectionFromUrl);
+
     menuButton.addEventListener('click', () => {
       const open = navLinks.classList.toggle('open');
       menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -459,13 +632,13 @@ LANDING_HTML = r"""
     navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
     function navigateTo(view, demo) {
         const url = new URL(window.top.location.href);
-        url.searchParams.set('view', view);
+        url.pathname = `/${view}`;
+        url.searchParams.delete('view');
+        url.searchParams.delete('demo');
         if (demo) {
           url.searchParams.set('demo', '1');
-        } else {
-          url.searchParams.delete('demo');
         }
-        // Streamlit's sandbox blocks top-level navigation but permits user-opened tabs.
+        // The embedded landing page can open Streamlit routes in a user-initiated tab.
         window.open(url.toString(), '_blank', 'noopener,noreferrer');
     }
     document.querySelectorAll('.interview-link').forEach(button => {
@@ -500,6 +673,11 @@ def _image_data_uri(filename):
 
 def render_landing():
     """Render the marketing landing page in an isolated HTML component."""
+    guide_path = Path(__file__).parent / "assets" / "AI-Video-Interviewer-Guide.pdf"
+    guide_base64 = base64.b64encode(guide_path.read_bytes()).decode("ascii")
+    download_on_load = not st.session_state.get("guide_download_attempted", False)
+    st.session_state.guide_download_attempted = True
+
     st.markdown(
         """
         <style>
@@ -515,4 +693,8 @@ def render_landing():
     landing_html = LANDING_HTML.replace(
         "{{INTERVIEWER_IMAGE}}", _image_data_uri("interviewer.jpg")
     ).replace("{{CANDIDATE_IMAGE}}", _image_data_uri("candidate.jpg"))
+    landing_html = landing_html.replace("{{GUIDE_PDF_BASE64}}", guide_base64)
+    landing_html = landing_html.replace(
+        "{{AUTO_DOWNLOAD_GUIDE}}", "true" if download_on_load else "false"
+    )
     components.html(landing_html, height=5600, scrolling=True)

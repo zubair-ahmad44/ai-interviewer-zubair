@@ -213,30 +213,25 @@ def _show_auth_intro(is_signup):
     )
 
 
-def _start_demo():
+def _start_demo(interview_page):
     """Open the interview directly in guest demo mode."""
-    st.query_params.clear()
-    st.query_params["view"] = "interview"
-    st.query_params["demo"] = "1"
-    st.rerun()
+    st.session_state.demo_mode = True
+    st.switch_page(interview_page)
 
 
-def _open_view(view):
+def _open_view(page):
     """Navigate to the requested account screen."""
-    st.query_params.clear()
-    st.query_params["view"] = view
-    st.rerun()
+    st.switch_page(page)
 
 
-def _enter_interview(email):
+def _enter_interview(email, interview_page):
     """Save the authenticated account in this browser session."""
     st.session_state.authenticated_email = email
-    st.query_params.clear()
-    st.query_params["view"] = "interview"
-    st.rerun()
+    st.session_state.demo_mode = False
+    st.switch_page(interview_page)
 
 
-def render_login():
+def render_login(home_page, signup_page, interview_page):
     """Render the login form and validate credentials against saved accounts."""
     _apply_auth_styles()
     left, right = st.columns([1, 1], gap="large")
@@ -260,18 +255,17 @@ def render_login():
                 st.error("Sign-in is temporarily unavailable. Please try again.")
             else:
                 if account_email:
-                    _enter_interview(account_email)
+                    _enter_interview(account_email, interview_page)
                 st.error("The email or password is incorrect.")
-        if st.button("Create an account", use_container_width=True):
-            _open_view("signup")
-        if st.button("Try Demo", use_container_width=True):
-            _start_demo()
+        if st.button("Create an account", width="stretch"):
+            _open_view(signup_page)
+        if st.button("Try Demo", width="stretch"):
+            _start_demo(interview_page)
         if st.button("Back to home", key="login_home"):
-            st.query_params.clear()
-            st.rerun()
+            _open_view(home_page)
 
 
-def render_signup():
+def render_signup(home_page, login_page, interview_page):
     """Render the account creation form and save a new account."""
     _apply_auth_styles()
     left, right = st.columns([1, 1], gap="large")
@@ -303,11 +297,10 @@ def render_signup():
                 except sqlite3.Error:
                     st.error("Account creation is temporarily unavailable. Please try again.")
                 else:
-                    _enter_interview(account_email)
-        if st.button("Already have an account? Log in", use_container_width=True):
-            _open_view("login")
-        if st.button("Try Demo", use_container_width=True):
-            _start_demo()
+                    _enter_interview(account_email, interview_page)
+        if st.button("Already have an account? Log in", width="stretch"):
+            _open_view(login_page)
+        if st.button("Try Demo", width="stretch"):
+            _start_demo(interview_page)
         if st.button("Back to home", key="signup_home"):
-            st.query_params.clear()
-            st.rerun()
+            _open_view(home_page)

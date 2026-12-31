@@ -22,7 +22,7 @@ AI Interviewer is a small web app where a job seeker practises an interview. The
 
 ## 2. User journey (every screen, in order)
 
-The whole app is one Streamlit page that shows one "screen" at a time. The current screen is stored in `st.session_state["step"]`. Everything the user typed is stored in `st.session_state` and disappears when the browser tab is closed or refreshed (this is the "memory for this session").
+The app uses Streamlit's native top navigation for the Home, Log in, Sign up, and Interview routes. The landing page uses a professional indigo-to-teal gradient, clear display typography, dimensional interview-preview cards, and the project's interviewer and candidate images to make the workflow easier to understand. Its How It Works, Features, and Why AI Interviewer links navigate to the `#how`, `#features`, and `#why` sections. It attempts to download the interview guide when first opened and keeps a manual download link available. Within the Interview route, it shows one workflow screen at a time; the current screen is stored in `st.session_state["step"]`. Interview data is held in Streamlit session state for the active browser session.
 
 Error messages are written as IDs like **E3**. The exact wording of each ID is in section 11.
 
